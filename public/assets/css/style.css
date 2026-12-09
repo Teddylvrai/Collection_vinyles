@@ -1,0 +1,72 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+html{
+    background-color: var(--bg);
+}
+
+:root {
+  --bg: #EFE6D2;
+  --surface: #F8F2E4;
+  --text: #141414;
+  --text-muted: #6E6557;
+  --accent: #C8372D;
+  --accent-2: #E3A72F;
+  --accent-3: #D9703A;
+}
+
+header{
+    background-color: var(--surface);
+    color: var(--text);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 75px;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+header div{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+
+header button{
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+.login{
+    background-color: transparent;
+    border: 2px solid transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.signUp{
+    background-color: var(--accent-3);
+    border: 2px solid transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: start;
+    padding: 100px 50px;
+}
+
+.main h2{
+    font-size: 50px;
+}
+
+.main button{
+    padding: 10px 20px;
+    border-radius: 25px;
+}

@@ -1,0 +1,13 @@
+{
+    "name": "app/collection_vinyles",
+    "description": "Projet PHP MVC collection_vinyles",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1"
+    }
+}
