@@ -3,7 +3,7 @@
         <h1>Sillon</h1>
     </div>
     <div>
-        <button class="login">Se connecter</button>
+        <a href="index.php?page=login.php"><button class="login">Se connecter</button></a>
         <button class="signUp">Créer mon compte</button>
     </div>
 </header>
@@ -13,13 +13,21 @@
     <p>Range ta collection, note tes albums préférés et retrouve en un coup d'oeil ce qui tourne sur ta paltine.</p>
     <a href="signUp"><button class="signUp">Commencer ma collection</button></a>
 </section>
-<section>
+<section class="card">
     <div>
         <h3>Ma collection</h3>
-        <p>Touts tes vinyles au même endroits, du premier pessage à la derniere trouvaille.</p>
+        <p>Touts tes vinyles au même endroits, du premier pressage à la derniere trouvaille.</p>
     </div>
     <div>
         <h3>Mes avis</h3>
         <p>Une note, un commentaire, et le souvenir de ta première écoute</p>
     </div>
 </section>
+<footer>
+    <div>
+        <h2>Sillon</h2>
+    </div>
+    <div>
+        <p>©2026 GNU GPL V.3</p>
+    </div>
+</footer>

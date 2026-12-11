@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+session_start();
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\controllers\utilisateurController;
@@ -12,25 +14,24 @@ $renderer = new ViewRenderer();
 $utilisateurModel = new utilisateur();
 $controller = new utilisateurController($utilisateurModel, $renderer);
 
-$route = $_GET['route'] ?? 'home';
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$page = $_GET['page'] ?? 'home';
+$isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 
-switch ($route) {
+switch ($page) {
     case 'home':
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            echo $controller->create();
-        } else {
-            echo $controller->index();
-        }
+        echo $controller->index();
         break;
 
-    case 'create':
-        echo $controller->create();
+    case 'login':
+        echo $isPost ? $controller->login() : $controller->showLogin();
         break;
 
-    case 'delete':
-        $deleteId = (int) ($_POST['id'] ?? $id);
-        $controller->delete($deleteId);
+    case 'signup':
+        echo $isPost ? $controller->signUp() : $controller->showSignUp();
+        break;
+
+    case 'logout':
+        $controller->logout();
         break;
 
     default:

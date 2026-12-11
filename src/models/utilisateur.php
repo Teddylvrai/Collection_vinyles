@@ -54,4 +54,30 @@ class utilisateur extends baseModel {
             throw new Exception('Erreur dans le modele : ' . $e->getMessage());
         }
     }
+
+    public function login(): string
+{
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    // 1. Champs vides
+    if ($username === '' || $password === '') {
+        return $this->showLogin('Remplis tous les champs.');
+    }
+
+    // 2. On cherche l'utilisateur par son pseudo
+    $user = $this->model->findByUsername($username);
+
+    // 3. On vérifie qu'il existe ET que le mot de passe correspond
+    if ($user && $user['utilisateur_password'] === $password) {
+        $_SESSION['user_id'] = $user['utilisateur_id'];
+        $_SESSION['username'] = $user['utilisateur_username'];
+
+        header('Location: index.php?page=home');
+        exit;
+    }
+
+    // 4. Sinon, on réaffiche le formulaire avec une erreur
+    return $this->showLogin('Pseudo ou mot de passe incorrect.');
+}
 }

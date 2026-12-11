@@ -9,84 +9,52 @@ use App\utils\ViewRenderer;
 
 class utilisateurController
 {
-    private utilisateur $utilisateurModel;
-    private ViewRenderer $renderer;
-
     public function __construct(
-        utilisateur $utilisateurModel,
-        ViewRenderer $renderer
-    ) {
-        $this->utilisateurModel = $utilisateurModel;
-        $this->renderer = $renderer;
-    }
+        private utilisateur $model,
+        private ViewRenderer $renderer
+    ) {}
 
     public function index(): string
     {
-        $utilisateurs = $this->utilisateurModel->findAll();
-
-        return $this->renderer->render('home', [
-            'utilisateurs' => $utilisateurs,
-            'errors' => [],
-            'old' => [
-                'utilisateur_username' => '',
-                'full_name' => '',
-            ],
-        ]);
+        return $this->renderer->render('home');
     }
 
-    public function create(): string
+    public function showLogin(?string $error = null): string
     {
-        $errors = [];
-        $old = [
-            'utilisateur_username' => '',
-            'full_name' => '',
-        ];
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $username = trim((string) ($_POST['utilisateur_username'] ?? ''));
-            $fullName = trim((string) ($_POST['full_name'] ?? ''));
-
-            $old['utilisateur_username'] = $username;
-            $old['full_name'] = $fullName;
-
-            if ($username === '') {
-                $errors[] = "Le nom d'utilisateur est obligatoire.";
-            }
-            if ($fullName === '') {
-                $errors[] = 'Le nom complet est obligatoire.';
-            }
-
-            if (empty($errors)) {
-                $created = $this->utilisateurModel->create([
-                    'utilisateur_username' => $username,
-                    'full_name' => $fullName,
-                ]);
-
-                if ($created) {
-                    header('Location: index.php');
-                    exit;
-                }
-
-                $errors[] = "Impossible d'enregistrer l'utilisateur.";
-            }
-        }
-
-        $utilisateurs = $this->utilisateurModel->findAll();
-
-        return $this->renderer->render('home', [
-            'utilisateurs' => $utilisateurs,
-            'errors' => $errors,
-            'old' => $old,
-        ]);
+        return $this->renderer->render('login', ['error' => $error]);
     }
 
-    public function delete(int $id): void
+    public function login(): string
     {
-        if ($id > 0) {
-            $this->utilisateurModel->delete($id);
+        $username = trim($_POST['username'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        $user = $this->model->findByUsername($username);
+
+        // Exercice : mot de passe en clair
+        if ($user && $user['utilisateur_password'] === $password) {
+            $_SESSION['user_id'] = $user['utilisateur_id'];
+            header('Location: index.php?page=home');
+            exit;
         }
 
-        header('Location: index.php');
+        return $this->showLogin('Pseudo ou mot de passe incorrect.');
+    }
+
+    public function showSignUp(?string $error = null): string
+    {
+        return $this->renderer->render('signUp', ['error' => $error]);
+    }
+
+    public function signUp(): string
+    {
+        // vérifier les champs, créer l'utilisateur via le modèle, rediriger vers login
+    }
+
+    public function logout(): void
+    {
+        session_destroy();
+        header('Location: index.php?page=home');
         exit;
     }
 }
