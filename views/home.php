@@ -3,8 +3,8 @@
         <h1>Sillon</h1>
     </div>
     <div>
-        <a href="index.php?page=login.php"><button class="login">Se connecter</button></a>
-        <button class="signUp">Créer mon compte</button>
+        <a href="index.php?page=login"><button class="login">Se connecter</button></a>
+        <a href="index.php?page=signup"><button class="signUp">Créer mon compte</button></a>
     </div>
 </header>
 

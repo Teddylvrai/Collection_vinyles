@@ -31,7 +31,6 @@ class utilisateurController
 
         $user = $this->model->findByUsername($username);
 
-        // Exercice : mot de passe en clair
         if ($user && $user['utilisateur_password'] === $password) {
             $_SESSION['user_id'] = $user['utilisateur_id'];
             header('Location: index.php?page=home');
@@ -41,6 +40,13 @@ class utilisateurController
         return $this->showLogin('Pseudo ou mot de passe incorrect.');
     }
 
+    public function collection(): string
+    {
+        return $this->renderer->render('collection', [
+            'username' => $_SESSION['username'] ?? '',
+        ]);
+    }
+
     public function showSignUp(?string $error = null): string
     {
         return $this->renderer->render('signUp', ['error' => $error]);
@@ -48,7 +54,7 @@ class utilisateurController
 
     public function signUp(): string
     {
-        // vérifier les champs, créer l'utilisateur via le modèle, rediriger vers login
+        //a faire
     }
 
     public function logout(): void

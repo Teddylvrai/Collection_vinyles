@@ -21,12 +21,15 @@ class utilisateur extends baseModel {
         }
     }
 
-    public function findAll(){
-        try{
-            $stmt = $this->db->query('SELECT * FROM utilisateur');
-            return $stmt->fetchAll();
-        } catch (PDOException $e){
-            throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
+    public function findByUsername(string $username): ?array
+    {
+        try {
+            $stmt = $this->db->prepare('SELECT * FROM utilisateur WHERE utilisateur_username = :username');
+            $stmt->execute(['username' => $username]);
+
+            return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+        } catch (\PDOException $e) {
+            throw new \Exception('Erreur dans le modèle : ' . $e->getMessage());
         }
     }
 
@@ -60,15 +63,12 @@ class utilisateur extends baseModel {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    // 1. Champs vides
     if ($username === '' || $password === '') {
         return $this->showLogin('Remplis tous les champs.');
     }
 
-    // 2. On cherche l'utilisateur par son pseudo
     $user = $this->model->findByUsername($username);
 
-    // 3. On vérifie qu'il existe ET que le mot de passe correspond
     if ($user && $user['utilisateur_password'] === $password) {
         $_SESSION['user_id'] = $user['utilisateur_id'];
         $_SESSION['username'] = $user['utilisateur_username'];
@@ -77,7 +77,6 @@ class utilisateur extends baseModel {
         exit;
     }
 
-    // 4. Sinon, on réaffiche le formulaire avec une erreur
     return $this->showLogin('Pseudo ou mot de passe incorrect.');
 }
 }

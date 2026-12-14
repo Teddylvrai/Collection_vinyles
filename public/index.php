@@ -19,6 +19,10 @@ $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 
 switch ($page) {
     case 'home':
+        if (isset($_SESSION['user_id'])) {
+        header('Location: index.php?page=collection');
+        exit;
+    }
         echo $controller->index();
         break;
 
@@ -29,6 +33,14 @@ switch ($page) {
     case 'signup':
         echo $isPost ? $controller->signUp() : $controller->showSignUp();
         break;
+        
+    case 'collection':
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: index.php?page=login');
+        exit;
+    }
+    echo $controller->collection();
+    break;
 
     case 'logout':
         $controller->logout();
