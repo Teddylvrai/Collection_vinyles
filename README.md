@@ -105,29 +105,29 @@ public function findByUser(int $userId): array
 
 ```
 Collection-vinyle/
-|--- Public/
-    |--- Assets/
-        |--- css/
-            |--- style.css
-        |--- img/
-    |--- index.php
-|--- src/
-    |--- Controler/
-        |--- utilisateurController.php
-        |--- vinyleController.php
-    |--- Model/
-        |--- baseModel.php
-        |--- utilisateur.php
-        |--- vinyle.php
-    |--- Utils/
-        |--- DataBase.php
-        |--- ViewRenderer.php
-|--- Views/
-    |--- add.php
-    |--- collection.php
-    |--- home.php
-    |--- login.php
-    |--- signup.php
+├── Public/
+    ├── Assets/
+        ├── css/
+            ├── style.css
+        ├── img/
+    ├── index.php
+├── src/
+    ├── Controler/
+        ├── utilisateurController.php
+        ├── vinyleController.php
+    ├── Model/
+        ├── baseModel.php
+        ├── utilisateur.php
+        ├── vinyle.php
+    ├── Utils/
+        ├── DataBase.php
+        ├── ViewRenderer.php
+├── Views/
+    ├── add.php
+    ├── collection.php
+    ├── home.php
+    ├── login.php
+    ├── signup.php
 
 ```
 
