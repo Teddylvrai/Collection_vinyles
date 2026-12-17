@@ -1,21 +1,21 @@
 # 🎵Collection_vinyles
 
-**Sillon** est un site sur le quelle tu met les vinyle que tu possède pour les retouver n'importe ou.
-C'est un **Projet Scolaire**, réaliser pendant le projet studio, qui avait pour but de crée un site complet fonctionnel avec une base donnée.
+**Sillon** est un site sur lequel tu mets les vinyle que tu possède pour les retrouver n'importe où.
+C'est un **Projet Scolaire**, réalisé pendant le projet studio, qui avait pour but de créer un site complet fonctionnel avec une base donnée.
 
 > Ce projet peut etres mener a etres modifier dans le future pour ajouter de nouvelle fonctionnalité
 
-## Fonctionalité
+## Fonctionnalités
 
-- **Page home** avec une description des fonctionnalité et des boutton de connexion et s'inscrption, si l'utilisateur est deja connécté il sera rediriger vers la page collection deirectement
+- **Page home** avec une description des fonctionnalité et des boutons de connexion et d'inscrption, si l'utilisateur est deja connécté il sera rediriger vers la page collection deirectement
 - **Page Connexion** avec des input Nom d'utilisateur et Mot de passe pour se connecter et acceder a sa collection
 - **Page Inscription**  avec un formulaire a remplir (nom complet, nom d'utilisateur, mot de passe et verification de mot de passe) une fois que l'utilisateur a remplie le formulaire il est rediriger vers la page connexion
 - **Page Collection** est la ou l'on peut voir c'est vinyle possédé et en retirer de sa collection
-- **Page Add** est la ou un utilisateur peux rajouter un vinyle a sa collection parmis un selection de vinyle
+- **Page Add** est la ou un utilisateur peux rajouter un vinyle a sa collection parmis une selection de vinyle
 
 ## Comment ca marche
 
-L'inscription se fait grasse a la fonction presente dans modele utilisateur :
+L'inscription se fait grâce à la fonction presente dans modele utilisateur :
 
 ```
 public function create(string $username, string $password, string $fullName): bool
@@ -86,7 +86,7 @@ public function findByUser(int $userId): array
 ## Technologie
 
 - **PHP 8.23**
-- **CSS3** (dispay flex, grid)
+- **CSS3** (dispay: flex, grid)
 - **SQL**
 
 ## Direction Artistique
@@ -101,7 +101,7 @@ public function findByUser(int $userId): array
 | #E3A72F | accent 2 |
 | #D9703A | accent 3 |
 
-## Strucuture du projet
+## Structure du projet
 
 ```
 Collection_vinyles/
