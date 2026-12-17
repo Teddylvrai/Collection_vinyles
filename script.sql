@@ -16,6 +16,7 @@ CREATE TABLE `vinyles` (
    `length` INT,
    `title` VARCHAR(255) NOT NULL,
    `author` VARCHAR(255) NOT NULL,
+   `cover` VARCHAR(255) NULL AFTER,
    PRIMARY KEY(`vinyle_id`)
 );
 
@@ -76,3 +77,14 @@ INSERT INTO `utilisateur_vinyles` (`utilisateur_id`, `vinyle_id`) VALUES
 (2, 2), (2, 6),
 (3, 3), (3, 7), (3, 8),
 (4, 4), (4, 10), (4, 2);
+
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/the-dark-side-of-the-moon.jpg' WHERE `vinyle_id` = 1;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/nevermind.jpg'                 WHERE `vinyle_id` = 2;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/abbey-road.jpg'                WHERE `vinyle_id` = 3;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/back-in-black.jpg'             WHERE `vinyle_id` = 4;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/iv.jpg'                        WHERE `vinyle_id` = 5;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/rumours.jpg'                   WHERE `vinyle_id` = 6;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/exile-on-main-st.jpg'          WHERE `vinyle_id` = 7;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/ok-computer.jpg'               WHERE `vinyle_id` = 8;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/horses.jpg'                    WHERE `vinyle_id` = 9;
+UPDATE `vinyles` SET `cover` = 'assets/img/covers/are-you-experienced.jpg'       WHERE `vinyle_id` = 10;

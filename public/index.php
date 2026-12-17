@@ -9,10 +9,13 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use App\controllers\utilisateurController;
 use App\models\utilisateur;
 use App\utils\ViewRenderer;
+use App\models\vinyle;
+use App\controllers\vinyleController;
 
 $renderer = new ViewRenderer();
 $utilisateurModel = new utilisateur();
 $controller = new utilisateurController($utilisateurModel, $renderer);
+$vinyleController = new vinyleController(new vinyle(), $renderer);
 
 $page = $_GET['page'] ?? 'home';
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -35,12 +38,28 @@ switch ($page) {
         break;
         
     case 'collection':
+        echo $vinyleController->collection();
+        break;
+
+    case 'add':
     if (!isset($_SESSION['user_id'])) {
         header('Location: index.php?page=login');
         exit;
     }
-    echo $controller->collection();
+
+    if ($isPost) {
+        $vinyleController->add();
+    } else {
+        echo $vinyleController->showAdd();
+    }
     break;
+
+    case 'remove':
+    if ($isPost) {
+        $vinyleController->removeOne();
+    }
+    header('Location: index.php?page=collection');
+    exit;
 
     case 'logout':
         $controller->logout();

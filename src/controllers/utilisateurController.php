@@ -47,14 +47,36 @@ class utilisateurController
         ]);
     }
 
-    public function showSignUp(?string $error = null): string
-    {
-        return $this->renderer->render('signUp', ['error' => $error]);
-    }
+    public function showSignUp(?string $error = null, array $old = []): string
+{
+    return $this->renderer->render('signUp', [
+        'error' => $error,
+        'old'   => $old,
+    ]);
+}
 
     public function signUp(): string
     {
-        //a faire
+        $username = trim($_POST['username'] ?? '');
+        $fullName = trim($_POST['full_name'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $confirm = $_POST['password_confirm'] ?? '';
+
+        $old = ['username' => $username, 'full_name' => $fullName];
+
+        if ($username === '' || $password === ''){
+            return $this->showSignUp('Remplis tout les champs obligtoires', $old);
+        }
+        if ($password !== $confirm){
+            return $this->showSignUp('Les mot passe doivent correspondre', $old);
+        }
+        if ($this->model->findByUsername($username)){
+            return $this->showSignUp("L'identifiant est déjà existant", $old);
+        }
+
+        $this->model->create($username, $password, $fullName);
+        header('Location: index.php?page=login');
+        exit;
     }
 
     public function logout(): void

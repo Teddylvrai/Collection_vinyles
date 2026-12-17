@@ -9,15 +9,21 @@ use PDOException;
 use Exception;
 
 class utilisateur extends baseModel {
-    public function create(array $data) : bool{
+    public function create(string $username, string $password, string $fullName): bool
+    {
         try {
-            $stmt = $this->db->prepare("INSERT INTO utilisateur (utilisateur_username, full_name) VALUES (:utilisateur_username, :full_name)");
+            $stmt = $this->db->prepare(
+                'INSERT INTO utilisateur (utilisateur_username, utilisateur_password, full_name)
+                VALUES (:username, :password, :full_name)'
+            );
+
             return $stmt->execute([
-                ':utilisateur_username' => $data['utilisateur_username'],
-                ':full_name' => $data['full_name'],
+                'username'  => $username,
+                'password'  => $password,
+                'full_name' => $fullName,
             ]);
-        } catch (PDOException $e) {
-            throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
+        } catch (\PDOException $e) {
+            throw new \Exception('Erreur dans le modèle : ' . $e->getMessage());
         }
     }
 

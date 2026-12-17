@@ -11,7 +11,7 @@
 <section class="main">
     <h2>Ta collection, ton histoire.</h2>
     <p>Range ta collection, note tes albums préférés et retrouve en un coup d'oeil ce qui tourne sur ta paltine.</p>
-    <a href="signUp"><button class="signUp">Commencer ma collection</button></a>
+    <a href="index.php?page=signup"><button class="signUp">Commencer ma collection</button></a>
 </section>
 <section class="card">
     <div>
