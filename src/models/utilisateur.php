@@ -65,24 +65,24 @@ class utilisateur extends baseModel {
     }
 
     public function login(): string
-{
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
+    {
+        $username = trim($_POST['username'] ?? '');
+        $password = $_POST['password'] ?? '';
 
-    if ($username === '' || $password === '') {
-        return $this->showLogin('Remplis tous les champs.');
+        if ($username === '' || $password === '') {
+            return $this->showLogin('Remplis tous les champs.');
+        }
+
+        $user = $this->model->findByUsername($username);
+
+        if ($user && $user['utilisateur_password'] === $password) {
+            $_SESSION['user_id'] = $user['utilisateur_id'];
+            $_SESSION['username'] = $user['utilisateur_username'];
+
+            header('Location: index.php?page=home');
+            exit;
+        }
+
+        return $this->showLogin('Pseudo ou mot de passe incorrect.');
     }
-
-    $user = $this->model->findByUsername($username);
-
-    if ($user && $user['utilisateur_password'] === $password) {
-        $_SESSION['user_id'] = $user['utilisateur_id'];
-        $_SESSION['username'] = $user['utilisateur_username'];
-
-        header('Location: index.php?page=home');
-        exit;
-    }
-
-    return $this->showLogin('Pseudo ou mot de passe incorrect.');
-}
 }
