@@ -103,7 +103,7 @@ public function findByUser(int $userId): array
 
 ## Strucuture du projet
 
-````
+```
 Collection-vinyle/
 |--- Public/
     |--- Assets/
@@ -128,6 +128,7 @@ Collection-vinyle/
     |--- home.php
     |--- login.php
     |--- signup.php
+
 ```
 
 ## 📄 Licence
