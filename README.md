@@ -104,30 +104,35 @@ public function findByUser(int $userId): array
 ## Strucuture du projet
 
 ```
-Collection-vinyle/
-├── Public/
-    ├── Assets/
-        ├── css/
-            ├── style.css
-        ├── img/
-    ├── index.php
+Collection_vinyles/
+├── public/
+│   ├── assets/
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   └── img/
+│   │       └── covers/
+│   └── index.php
 ├── src/
-    ├── Controler/
-        ├── utilisateurController.php
-        ├── vinyleController.php
-    ├── Model/
-        ├── baseModel.php
-        ├── utilisateur.php
-        ├── vinyle.php
-    ├── Utils/
-        ├── DataBase.php
-        ├── ViewRenderer.php
-├── Views/
-    ├── add.php
-    ├── collection.php
-    ├── home.php
-    ├── login.php
-    ├── signup.php
+│   ├── controllers/
+│   │   ├── utilisateurController.php
+│   │   └── vinyleController.php
+│   ├── models/
+│   │   ├── baseModel.php
+│   │   ├── utilisateur.php
+│   │   └── vinyle.php
+│   └── utils/
+│       ├── Database.php
+│       └── ViewRenderer.php
+├── views/
+│   ├── layout.php
+│   ├── home.php
+│   ├── login.php
+│   ├── signUp.php
+│   ├── collection.php
+│   └── add.php
+├── vendor/
+├── composer.json
+└── script.sql
 
 ```
 
